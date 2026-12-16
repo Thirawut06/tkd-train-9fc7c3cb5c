@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="./app.webmanifest">
+<link rel="apple-touch-icon" href="./180.png">
+<link rel="icon" href="./192.png">
+<meta name="theme-color" content="#073f35">
 <title>Training Program</title>
 <style>
 :root{--bg:#fff;--fg:#111;--mut:#555;--line:#ccc;--acc:#0a7a3d;--accfg:#fff;--warn:#b45309;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
@@ -71,7 +75,7 @@ input,textarea{font:inherit;background:var(--bg);color:var(--fg);border:1px soli
 #home .hero p{color:#daeae5;margin:10px 0 20px}#home h1{font-size:32px}#home summary{color:var(--acc)}
 #main{text-align:center;display:flex;flex-direction:column;justify-content:safe center;gap:9px;padding:8px 18px}#main>*{flex-shrink:0}
 #main h1{font-size:clamp(25px,4dvh,36px);margin:0}#demo{height:25dvh}#big{font:bold min(21vw,12dvh)/1.2 system-ui;letter-spacing:-.05em;color:var(--acc);font-variant-numeric:tabular-nums}#big.rep{font: bold 36px/1.3 Tahoma,system-ui;letter-spacing:0}#next{padding:12px 15px;background:#e4ede6;color:#173d30;font-size:16px}#nav{border:0;background:#073f35;align-items:center;gap:8px}#nav button{padding:0 10px;border:none}#nav #bk{flex:0 0 27%;font-size:16px}#prog{align-items:center}#pr{white-space:nowrap}#app{background:#f6f8f5;color:#122e28;--mut:#526561;--acc:#08624c}#main button{min-height:42px;font-size:15px;border-width:1px;align-self:center}#main small{font-size:16px}#pb{flex-shrink:0}#home,#home button{--acc:#08624c;--fg:#122e28;--bg:#f6f8f5;--mut:#526561}html,body{background:#f6f8f5;color:#122e28}
-</style><main id="home"><header>TAEKWONDO / TRAINING</header><style>
+</style><main id="home"><header>TAEKWONDO / TRAINING</header><div style="font:14px system-ui;color:#08624c;margin-top:5px" id="offlineState" role="status">กำลังเตรียมใช้ออฟไลน์…</div><style>
 #home{padding-top:clamp(20px,5vh,44px)}#weeks{display:flex;align-items:center;justify-content:space-between;margin:14px 0 8px;gap:5px}
 #weeks button{min-height:44px;border:1px solid #c3d5cd;padding:0;width:44px;font-size:25px}
 #weeks button:disabled{opacity:.3}#weeks #range{flex:1;font:600 16px system-ui;border:none}
@@ -318,4 +322,18 @@ if(duration){$('jump').onclick=advance;if(auto)toggle()}
 }
 $('nav').insertAdjacentHTML('beforebegin','<div id="next"></div>')
 goToday()
+</script><script>
+(async()=>{
+ const status=document.getElementById('offlineState')
+ try{
+  if(!('serviceWorker' in navigator))throw Error()
+  const reg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'})
+  await navigator.serviceWorker.ready
+  const key='tkd-offline-v1'
+  const cache=await caches.open(key)
+  if(!await cache.match(new URL('./',location.href)))throw Error()
+  status.textContent='✓ พร้อมใช้ออฟไลน์'
+  if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{})
+ }catch{status.textContent='ยังไม่พร้อมออฟไลน์ · เชื่อมต่อเน็ตแล้วเปิดใหม่'}
+})()
 </script></body></html>
